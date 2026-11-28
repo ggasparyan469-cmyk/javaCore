@@ -1,4 +1,3 @@
-
 package homework.employee;
 
 import java.util.Objects;
@@ -11,15 +10,20 @@ public class Employee {
     private Company company;
     private String position;
     private int salary;
+    private EmployeeStatus status;
+    private Department department;
 
     public Employee(String name, String surname, String employeeID,
-                    Company company, String position, int salary) {
+                    Company company, String position, int salary,
+                    EmployeeStatus status,Department department) {
         this.name = name;
         this.surname = surname;
         this.employeeID = employeeID;
         this.company = company;
         this.position = position;
         this.salary = salary;
+        this.status = status;
+        this.department=department;
     }
 
     public Employee() {
@@ -73,6 +77,22 @@ public class Employee {
         this.salary = salary;
     }
 
+    public EmployeeStatus getStatus() {
+        return status;
+    }
+
+    public void setStatus(EmployeeStatus status) {
+        this.status = status;
+    }
+
+    public Department getDepartment() {
+        return department;
+    }
+
+    public void setDepartment(Department department) {
+        this.department = department;
+    }
+
     @Override
     public String toString() {
         return "Employee{" +
@@ -82,6 +102,8 @@ public class Employee {
                 ", company='" + company + '\'' +
                 ", position='" + position + '\'' +
                 ", salary=" + salary +
+                ", status='" + status + '\'' +
+                ", department=" + department +
                 '}';
     }
 
