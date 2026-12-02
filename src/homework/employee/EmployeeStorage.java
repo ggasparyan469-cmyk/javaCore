@@ -250,15 +250,13 @@ public class EmployeeStorage {
     }
 
     public void changeSalary(String employeeID, int newSalary)
-            throws EmployeeNotFoundException, InvalidSalaryException {
-
-        Employee employee = findById(employeeID);
+            throws EmployeeNotFoundException {
 
         if (newSalary <= 0) {
-            throw new InvalidSalaryException("Salary must be greater than 0.");
+            throw new InvalidSalaryException("Salary must be greater than zero.");
         }
 
+        Employee employee = findById(employeeID);
         employee.setSalary(newSalary);
     }
 }
-

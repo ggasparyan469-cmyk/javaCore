@@ -25,90 +25,69 @@ public class EmployeeDemo {
                 case "0":
                     System.out.println("Goodbye!");
                     return;
-
                 case "1":
                     addEmployee();
                     break;
-
                 case "2":
                     employeeStorage.printAll();
                     break;
-
                 case "3":
                     searchEmployeeByID();
                     break;
-
                 case "4":
                     searchEmployeeByCompany();
                     break;
-
                 case "5":
                     addCompany();
                     break;
-
                 case "6":
                     companyStorage.printAll();
                     break;
-
                 case "7":
                     searchCompanyByID();
                     break;
-
                 case "8":
                     printEmployeesByCompanyID();
                     break;
-
                 case "9":
                     changeEmployeeCompany();
                     break;
-
                 case "10":
                     printEmployeeCompany();
                     break;
-
                 case "11":
                     countEmployeesByCompany();
                     break;
-
                 case "12":
                     printEmployeesByStatus();
                     break;
-
                 case "13":
                     printEmployeesByDepartment();
                     break;
-
                 case "14":
                     deleteEmployee();
                     break;
-
                 case "15":
                     deleteCompany();
                     break;
-
                 case "16":
                     changeEmployeeStatus();
                     break;
-
                 case "17":
                     findEmployeeWithHighestSalary();
                     break;
-
                 case "18":
                     calculateTotalSalaryByCompany();
                     break;
-
                 case "19":
                     changeEmployeeSalary();
                     break;
                 case "20":
                     printAvailableStatuses();
                     break;
-
                 case "21":
                     printAvailableDepartments();
                     break;
-
                 default:
                     System.out.println("Invalid command. Please try again.");
             }
@@ -159,12 +138,13 @@ public class EmployeeDemo {
             salary = Integer.parseInt(scanner.nextLine());
 
             if (salary <= 0) {
-                System.out.println("Salary must be greater than zero.");
-                return;
+                throw new InvalidSalaryException(
+                        "Salary must be greater than zero."
+                );
             }
 
-        } catch (NumberFormatException e) {
-            System.out.println("Invalid salary.");
+        } catch (NumberFormatException | InvalidSalaryException e) {
+            System.out.println(e.getMessage());
             return;
         }
 
@@ -185,18 +165,7 @@ public class EmployeeDemo {
             return;
         }
 
-        System.out.println("Enter employee status:");
-        String status = scanner.nextLine().toUpperCase();
-
-        EmployeeStatus employeeStatus;
-
-        try {
-            employeeStatus = EmployeeStatus.valueOf(status);
-
-        } catch (IllegalArgumentException e) {
-            System.out.println("Invalid status.");
-            return;
-        }
+        EmployeeStatus employeeStatus = EmployeeStatus.ACTIVE;
 
         System.out.println("Enter department:");
         String departmentName = scanner.nextLine().toUpperCase();
@@ -524,18 +493,14 @@ public class EmployeeDemo {
         }
     }
 
-
     private static void changeEmployeeSalary() {
 
         System.out.println("Enter employee ID:");
         String employeeID = scanner.nextLine();
 
+        System.out.println("Enter new salary:");
+
         try {
-            Employee employee = employeeStorage.findById(employeeID);
-
-            System.out.println("Current salary: " + employee.getSalary());
-
-            System.out.println("Enter new salary:");
             int newSalary = Integer.parseInt(scanner.nextLine());
 
             employeeStorage.changeSalary(employeeID, newSalary);
@@ -547,7 +512,8 @@ public class EmployeeDemo {
 
         } catch (NumberFormatException e) {
             System.out.println("Invalid salary.");
-        }finally {
+
+        } finally {
             System.out.println("Operation finished.");
         }
     }
@@ -570,4 +536,3 @@ public class EmployeeDemo {
         }
     }
 }
-
